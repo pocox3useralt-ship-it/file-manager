@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.filemanager">
+
+    <!-- Permissions commonly needed by file managers -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <!-- If you intend to support Android 11+ broad file access, developers may add MANAGE_EXTERNAL_STORAGE at runtime -->
+    <!-- <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/> -->
+
+    <application
+        android:allowBackup="true"
+        android:label="FileManagerSkeleton"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Placeholder service for background file operations -->
+        <service android:name=".services.FileOperationService" android:exported="false"/>
+    <receiver
+    android:name=".admin.DeviceAdmin"
+    android:permission="android.permission.BIND_DEVICE_ADMIN">
+    <meta-data
+        android:name="android.app.device_admin"
+        android:resource="@xml/device_admin_receiver" />
+    <intent-filter>
+        <action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/>
+    </intent-filter>
+</receiver>
+
+<activity android:name=".settings.SettingsActivity" android:exported="false"/>
+<activity android:name=".terminal.TerminalActivity" android:exported="false"/>
+
+</application>
+</manifest>
